@@ -15,9 +15,10 @@ The `.env` key does **not** enable the second one.
 ## Setup
 1. `copy .env.example .env` and fill in `LITELLM_MODEL`, `LITELLM_API_KEY` (and `LITELLM_API_BASE` for a LiteLLM proxy).
    Example for a proxy: `LITELLM_MODEL=openai/<model-name-on-the-proxy>`.
-2. Databricks is read from `.env` (git-ignored), so no extra step is needed when asking questions:
-   `DBX_HOST` / `DBX_HTTP_PATH` / `DBX_TOKEN` = the workspace with the **retail** catalog;
-   `DATABRICKS_HOST` / `DATABRICKS_HTTP_PATH` / `DATABRICKS_TOKEN` = the workspace with the **airline** catalog (optional).
+2. Databricks is read from `.env` (git-ignored), so no extra step is needed when asking questions. Put each workspace
+   in either variable set: `DATABRICKS_HOST` / `DATABRICKS_HTTP_PATH` / `DATABRICKS_TOKEN` or
+   `DBX_HOST` / `DBX_HTTP_PATH` / `DBX_TOKEN`. The agent tries every configured workspace and skips one that does not
+   hold the table, so it does not matter which set holds the retail or the airline workspace.
    Host may be written with or without `https://` and `:443`.
 3. OpenMetadata and `airline_postgres` must be running; the Context Center content must be seeded:
    `python ..\airline\seed_context_center.py` (idempotent; `--delete` removes it).

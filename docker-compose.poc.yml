@@ -8,6 +8,8 @@ services:
     container_name: airline_postgres
     image: postgres:16-alpine
     restart: unless-stopped
+    # pg_stat_statements must be preloaded for the OpenMetadata Usage agent (query history).
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "pg_stat_statements.track=all"]
     environment:
       POSTGRES_USER: airline_admin
       POSTGRES_PASSWORD: airline_admin_pw
