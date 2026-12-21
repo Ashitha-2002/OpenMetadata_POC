@@ -1,0 +1,141 @@
+event_id,tail_number,event_date,ata_chapter,fault_description,manual_ref,hours_out_of_service
+9001,VT-M20,2026-10-31,29-10,Hydraulic system A pressure low,MM-29-10,2
+9002,VT-M30,2026-10-04,29-10,Hydraulic system A pressure low,MM-29-10,6
+9003,VT-S05,2026-11-09,32-30,Landing gear retraction fault,MM-32-30,3
+9004,VT-S17,2026-10-07,34-10,Air data sensor discrepancy,MM-34-10,3
+9005,VT-S13,2026-11-07,29-10,Hydraulic system A pressure low,MM-29-10,9
+9006,VT-S05,2026-10-12,21-30,Cabin pressure controller fault,MM-21-30,9
+9007,VT-S23,2026-09-04,73-20,Engine fuel metering anomaly,MM-73-20,14
+9008,VT-S23,2026-10-13,29-10,Hydraulic system A pressure low,MM-29-10,14
+9009,VT-M08,2026-10-28,29-10,Hydraulic system A pressure low,MM-29-10,9
+9010,VT-S09,2026-09-11,32-30,Landing gear retraction fault,MM-32-30,1
+9011,VT-S09,2026-10-23,21-30,Cabin pressure controller fault,MM-21-30,6
+9012,VT-S11,2026-10-28,29-10,Hydraulic system A pressure low,MM-29-10,4
+9013,VT-M26,2026-10-21,34-10,Air data sensor discrepancy,MM-34-10,1
+9014,VT-M16,2026-10-11,34-10,Air data sensor discrepancy,MM-34-10,9
+9015,VT-M02,2026-10-17,73-20,Engine fuel metering anomaly,MM-73-20,2
+9016,VT-M04,2026-11-03,34-10,Air data sensor discrepancy,MM-34-10,9
+9017,VT-M14,2026-09-18,73-20,Engine fuel metering anomaly,MM-73-20,4
+9018,VT-M30,2026-09-26,21-30,Cabin pressure controller fault,MM-21-30,3
+9019,VT-S27,2026-10-09,21-30,Cabin pressure controller fault,MM-21-30,4
+9020,VT-M18,2026-09-01,29-10,Hydraulic system A pressure low,MM-29-10,6
+9021,VT-S01,2026-09-25,73-20,Engine fuel metering anomaly,MM-73-20,2
+9022,VT-M14,2026-09-12,21-30,Cabin pressure controller fault,MM-21-30,9
+9023,VT-M10,2026-09-26,21-30,Cabin pressure controller fault,MM-21-30,14
+9024,VT-M28,2026-09-16,29-10,Hydraulic system A pressure low,MM-29-10,2
+9025,VT-M28,2026-10-08,29-10,Hydraulic system A pressure low,MM-29-10,4
+9026,VT-M08,2026-09-02,29-10,Hydraulic system A pressure low,MM-29-10,6
+9027,VT-M04,2026-11-04,73-20,Engine fuel metering anomaly,MM-73-20,14
+9028,VT-M22,2026-10-12,34-10,Air data sensor discrepancy,MM-34-10,2
+9029,VT-S25,2026-09-08,34-10,Air data sensor discrepancy,MM-34-10,3
+9030,VT-S17,2026-10-27,34-10,Air data sensor discrepancy,MM-34-10,6
+9031,VT-S21,2026-09-17,34-10,Air data sensor discrepancy,MM-34-10,14
+9032,VT-M08,2026-09-15,32-30,Landing gear retraction fault,MM-32-30,1
+9033,VT-M18,2026-09-08,29-10,Hydraulic system A pressure low,MM-29-10,6
+9034,VT-M22,2026-10-14,21-30,Cabin pressure controller fault,MM-21-30,6
+9035,VT-S15,2026-10-03,21-30,Cabin pressure controller fault,MM-21-30,9
+9036,VT-S25,2026-10-22,34-10,Air data sensor discrepancy,MM-34-10,3
+9037,VT-S27,2026-10-22,73-20,Engine fuel metering anomaly,MM-73-20,6
+9038,VT-S07,2026-11-08,34-10,Air data sensor discrepancy,MM-34-10,2
+9039,VT-S11,2026-11-01,29-10,Hydraulic system A pressure low,MM-29-10,1
+9040,VT-S15,2026-11-03,34-10,Air data sensor discrepancy,MM-34-10,4
+9041,VT-M06,2026-09-07,29-10,Hydraulic system A pressure low,MM-29-10,1
+9042,VT-M02,2026-10-07,32-30,Landing gear retraction fault,MM-32-30,14
+9043,VT-S01,2026-10-17,34-10,Air data sensor discrepancy,MM-34-10,14
+9044,VT-M24,2026-09-27,73-20,Engine fuel metering anomaly,MM-73-20,4
+9045,VT-M14,2026-10-01,21-30,Cabin pressure controller fault,MM-21-30,2
+9046,VT-M26,2026-10-02,21-30,Cabin pressure controller fault,MM-21-30,2
+9047,VT-M16,2026-11-09,73-20,Engine fuel metering anomaly,MM-73-20,1
+9048,VT-S09,2026-10-31,29-10,Hydraulic system A pressure low,MM-29-10,9
+9049,VT-S05,2026-09-15,73-20,Engine fuel metering anomaly,MM-73-20,3
+9050,VT-S27,2026-09-25,34-10,Air data sensor discrepancy,MM-34-10,6
+9051,VT-M08,2026-10-08,73-20,Engine fuel metering anomaly,MM-73-20,3
+9052,VT-M04,2026-10-24,21-30,Cabin pressure controller fault,MM-21-30,3
+9053,VT-M22,2026-11-13,32-30,Landing gear retraction fault,MM-32-30,9
+9054,VT-M14,2026-11-13,32-30,Landing gear retraction fault,MM-32-30,3
+9055,VT-S25,2026-10-01,32-30,Landing gear retraction fault,MM-32-30,1
+9056,VT-M30,2026-11-10,32-30,Landing gear retraction fault,MM-32-30,9
+9057,VT-S25,2026-10-22,34-10,Air data sensor discrepancy,MM-34-10,9
+9058,VT-S15,2026-11-11,29-10,Hydraulic system A pressure low,MM-29-10,9
+9059,VT-S15,2026-09-09,29-10,Hydraulic system A pressure low,MM-29-10,3
+9060,VT-S01,2026-09-30,32-30,Landing gear retraction fault,MM-32-30,9
+9061,VT-M04,2026-09-03,21-30,Cabin pressure controller fault,MM-21-30,14
+9062,VT-S15,2026-10-31,29-10,Hydraulic system A pressure low,MM-29-10,6
+9063,VT-M30,2026-10-05,34-10,Air data sensor discrepancy,MM-34-10,6
+9064,VT-S09,2026-10-26,29-10,Hydraulic system A pressure low,MM-29-10,3
+9065,VT-S03,2026-10-03,73-20,Engine fuel metering anomaly,MM-73-20,3
+9066,VT-S11,2026-09-17,34-10,Air data sensor discrepancy,MM-34-10,6
+9067,VT-S13,2026-11-14,73-20,Engine fuel metering anomaly,MM-73-20,1
+9068,VT-S01,2026-09-07,29-10,Hydraulic system A pressure low,MM-29-10,14
+9069,VT-S07,2026-09-05,73-20,Engine fuel metering anomaly,MM-73-20,14
+9070,VT-S27,2026-09-25,29-10,Hydraulic system A pressure low,MM-29-10,4
+9071,VT-S05,2026-10-18,73-20,Engine fuel metering anomaly,MM-73-20,1
+9072,VT-M22,2026-10-23,29-10,Hydraulic system A pressure low,MM-29-10,14
+9073,VT-S17,2026-10-11,73-20,Engine fuel metering anomaly,MM-73-20,4
+9074,VT-S07,2026-10-23,73-20,Engine fuel metering anomaly,MM-73-20,3
+9075,VT-M30,2026-11-12,32-30,Landing gear retraction fault,MM-32-30,1
+9076,VT-S07,2026-09-12,73-20,Engine fuel metering anomaly,MM-73-20,14
+9077,VT-S19,2026-11-08,32-30,Landing gear retraction fault,MM-32-30,4
+9078,VT-M22,2026-10-06,34-10,Air data sensor discrepancy,MM-34-10,3
+9079,VT-M02,2026-10-22,21-30,Cabin pressure controller fault,MM-21-30,14
+9080,VT-M10,2026-09-02,21-30,Cabin pressure controller fault,MM-21-30,6
+9081,VT-S23,2026-09-07,29-10,Hydraulic system A pressure low,MM-29-10,9
+9082,VT-M26,2026-09-19,29-10,Hydraulic system A pressure low,MM-29-10,4
+9083,VT-S15,2026-09-15,32-30,Landing gear retraction fault,MM-32-30,4
+9084,VT-S05,2026-10-28,21-30,Cabin pressure controller fault,MM-21-30,3
+9085,VT-M04,2026-11-09,32-30,Landing gear retraction fault,MM-32-30,14
+9086,VT-S07,2026-10-24,29-10,Hydraulic system A pressure low,MM-29-10,14
+9087,VT-M08,2026-10-13,32-30,Landing gear retraction fault,MM-32-30,9
+9088,VT-M16,2026-09-20,21-30,Cabin pressure controller fault,MM-21-30,14
+9089,VT-M14,2026-09-30,32-30,Landing gear retraction fault,MM-32-30,3
+9090,VT-M04,2026-09-11,34-10,Air data sensor discrepancy,MM-34-10,6
+9091,VT-S13,2026-11-02,21-30,Cabin pressure controller fault,MM-21-30,3
+9092,VT-S05,2026-09-12,32-30,Landing gear retraction fault,MM-32-30,9
+9093,VT-M14,2026-10-27,73-20,Engine fuel metering anomaly,MM-73-20,9
+9094,VT-S01,2026-11-09,32-30,Landing gear retraction fault,MM-32-30,9
+9095,VT-M22,2026-09-22,29-10,Hydraulic system A pressure low,MM-29-10,2
+9096,VT-S05,2026-09-28,29-10,Hydraulic system A pressure low,MM-29-10,14
+9097,VT-M08,2026-09-11,73-20,Engine fuel metering anomaly,MM-73-20,9
+9098,VT-S09,2026-11-03,32-30,Landing gear retraction fault,MM-32-30,2
+9099,VT-S19,2026-11-02,21-30,Cabin pressure controller fault,MM-21-30,6
+9100,VT-S17,2026-10-03,34-10,Air data sensor discrepancy,MM-34-10,9
+9101,VT-M16,2026-11-08,73-20,Engine fuel metering anomaly,MM-73-20,3
+9102,VT-M14,2026-10-11,73-20,Engine fuel metering anomaly,MM-73-20,1
+9103,VT-S03,2026-09-10,32-30,Landing gear retraction fault,MM-32-30,14
+9104,VT-M06,2026-11-07,34-10,Air data sensor discrepancy,MM-34-10,6
+9105,VT-M06,2026-09-27,21-30,Cabin pressure controller fault,MM-21-30,1
+9106,VT-M26,2026-09-17,29-10,Hydraulic system A pressure low,MM-29-10,2
+9107,VT-S23,2026-11-03,32-30,Landing gear retraction fault,MM-32-30,4
+9108,VT-S01,2026-11-13,34-10,Air data sensor discrepancy,MM-34-10,2
+9109,VT-S07,2026-09-08,21-30,Cabin pressure controller fault,MM-21-30,1
+9110,VT-M08,2026-10-13,29-10,Hydraulic system A pressure low,MM-29-10,6
+9111,VT-S21,2026-10-28,73-20,Engine fuel metering anomaly,MM-73-20,9
+9112,VT-S03,2026-10-28,34-10,Air data sensor discrepancy,MM-34-10,2
+9113,VT-M14,2026-11-08,73-20,Engine fuel metering anomaly,MM-73-20,9
+9114,VT-M18,2026-10-08,29-10,Hydraulic system A pressure low,MM-29-10,9
+9115,VT-M12,2026-10-30,21-30,Cabin pressure controller fault,MM-21-30,3
+9116,VT-M18,2026-10-28,32-30,Landing gear retraction fault,MM-32-30,9
+9117,VT-M18,2026-10-05,21-30,Cabin pressure controller fault,MM-21-30,2
+9118,VT-S21,2026-10-13,73-20,Engine fuel metering anomaly,MM-73-20,4
+9119,VT-M26,2026-10-01,21-30,Cabin pressure controller fault,MM-21-30,6
+9120,VT-S13,2026-10-07,34-10,Air data sensor discrepancy,MM-34-10,4
+9121,VT-S27,2026-10-02,32-30,Landing gear retraction fault,MM-32-30,3
+9122,VT-S13,2026-10-30,34-10,Air data sensor discrepancy,MM-34-10,14
+9123,VT-S11,2026-09-12,21-30,Cabin pressure controller fault,MM-21-30,9
+9124,VT-S07,2026-10-04,34-10,Air data sensor discrepancy,MM-34-10,4
+9125,VT-S29,2026-11-14,34-10,Air data sensor discrepancy,MM-34-10,6
+9126,VT-M14,2026-10-04,73-20,Engine fuel metering anomaly,MM-73-20,4
+9127,VT-S17,2026-10-29,73-20,Engine fuel metering anomaly,MM-73-20,2
+9128,VT-S17,2026-09-22,21-30,Cabin pressure controller fault,MM-21-30,3
+9129,VT-M18,2026-09-08,34-10,Air data sensor discrepancy,MM-34-10,9
+9130,VT-M16,2026-11-12,32-30,Landing gear retraction fault,MM-32-30,9
+9131,VT-S09,2026-09-14,21-30,Cabin pressure controller fault,MM-21-30,6
+9132,VT-S05,2026-11-14,73-20,Engine fuel metering anomaly,MM-73-20,4
+9133,VT-M24,2026-09-26,29-10,Hydraulic system A pressure low,MM-29-10,9
+9134,VT-S13,2026-10-30,21-30,Cabin pressure controller fault,MM-21-30,1
+9135,VT-S05,2026-10-04,32-30,Landing gear retraction fault,MM-32-30,4
+9136,VT-S05,2026-10-16,29-10,Hydraulic system A pressure low,MM-29-10,6
+9137,VT-S09,2026-09-29,21-30,Cabin pressure controller fault,MM-21-30,1
+9138,VT-S25,2026-11-02,32-30,Landing gear retraction fault,MM-32-30,14
+9139,VT-S21,2026-09-12,34-10,Air data sensor discrepancy,MM-34-10,3
+9140,VT-S11,2026-09-17,29-10,Hydraulic system A pressure low,MM-29-10,4

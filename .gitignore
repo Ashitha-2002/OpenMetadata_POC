@@ -1,0 +1,5 @@
+.env
+__pycache__/
+*.pyc
+.lh_pipeline_id
+.pg_pipeline_id

@@ -1,0 +1,13 @@
+iata_code,city,region,latitude,longitude,traffic_index
+DEL,Delhi,Delhi,28.56,77.1,1.0
+BOM,Mumbai,Maharashtra,19.09,72.87,1.0
+BLR,Bengaluru,Karnataka,13.2,77.71,0.85
+MAA,Chennai,Tamil Nadu,12.99,80.17,0.8
+HYD,Hyderabad,Telangana,17.24,78.43,0.75
+CCU,Kolkata,West Bengal,22.65,88.45,0.75
+GOI,Goa,Goa,15.38,73.83,0.4
+PNQ,Pune,Maharashtra,18.58,73.92,0.45
+AMD,Ahmedabad,Gujarat,23.07,72.63,0.55
+COK,Kochi,Kerala,10.15,76.4,0.5
+JAI,Jaipur,Rajasthan,26.82,75.81,0.4
+LKO,Lucknow,Uttar Pradesh,26.76,80.88,0.35

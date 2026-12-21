@@ -1,0 +1,36 @@
+# POC add-ons for the airline use case. Joins the existing OpenMetadata network.
+# Start:  docker compose -f docker-compose.poc.yml up -d postgres
+# (Run from the poc folder in the repo directory, e.g. D:\CC AI Data Framework\poc. Use the file name explicitly so the main stack is untouched.)
+name: om-poc
+
+services:
+  postgres:
+    container_name: airline_postgres
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: airline_admin
+      POSTGRES_PASSWORD: airline_admin_pw
+      POSTGRES_DB: airline
+    ports:
+      - "127.0.0.1:5433:5432"          # 5433 so it never clashes with another Postgres on 5432
+    volumes:
+      - ./airline/postgres/01_schema_and_load.sql:/docker-entrypoint-initdb.d/01_schema_and_load.sql:ro
+      - ./airline/out/postgres:/seed:ro
+      - ./airline/out/databricks:/seed_dbx:ro
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - om_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airline_admin -d airline"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+
+networks:
+  om_net:
+    external: true
+    name: om-run_app_net

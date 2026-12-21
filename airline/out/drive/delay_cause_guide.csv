@@ -1,0 +1,9 @@
+cause_code,category,name,who_can_fix_it,escalate_after_min
+MX01,Carrier,Technical fault,Airline,45
+CR01,Carrier,Crew availability,Airline,45
+GH01,Carrier,Ground handling,Airline,45
+LI01,Late inbound,Late inbound aircraft,External,90
+WX01,Weather,Weather,External,90
+AT01,Air traffic,ATC restriction,External,90
+AP01,Airport,Airport congestion,External,90
+SC01,Security,Security,External,90

@@ -1,0 +1,9 @@
+cause_code,category,name,description,carrier_controllable
+MX01,Carrier,Technical fault,Unscheduled maintenance on the aircraft before departure.,true
+CR01,Carrier,Crew availability,"Crew legality, shortage or late crew connection.",true
+GH01,Carrier,Ground handling,"Baggage, cleaning, catering or fuelling overran.",true
+LI01,Late inbound,Late inbound aircraft,The same aircraft arrived late from its previous flight.,false
+WX01,Weather,Weather,"Fog, storm or low visibility at origin, destination or en route.",false
+AT01,Air traffic,ATC restriction,Air traffic control flow or slot restriction.,false
+AP01,Airport,Airport congestion,Runway or gate congestion at the airport.,false
+SC01,Security,Security,Security screening or an airport security event.,false
