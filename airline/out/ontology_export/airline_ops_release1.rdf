@@ -1,0 +1,706 @@
+<rdf:RDF
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:om="https://open-metadata.org/ontology/"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <owl:Ontology rdf:about="https://example.org/airline/ops">
+    <owl:versionIRI rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5"/>
+    <rdfs:label>Airline Operations</rdfs:label>
+    <rdfs:comment>Business vocabulary for airline on-time performance: flights, airports, aircraft, delays and their causes.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://example.org/airline/ops#Aircraft">
+    <rdfs:label>Aircraft</rdfs:label>
+    <rdfs:comment>One physical aircraft, identified by its registration (tail number).</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/airline/ops#DelayEvent">
+    <rdfs:label>DelayEvent</rdfs:label>
+    <rdfs:comment>A record that a flight arrived 15 minutes or more late, with one cause.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/airline/ops#Flight">
+    <rdfs:label>Flight</rdfs:label>
+    <rdfs:comment>One scheduled flight leg on one date, from one airport to another.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/airline/ops#DelayCause">
+    <rdfs:label>DelayCause</rdfs:label>
+    <rdfs:comment>A reason for a delay, such as weather or a technical fault.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/airline/ops#CarrierControllableDelay">
+    <rdfs:subClassOf rdf:resource="https://example.org/airline/ops#DelayEvent"/>
+    <rdfs:label>CarrierControllableDelay</rdfs:label>
+    <rdfs:comment>A delay the airline itself could have prevented (maintenance, crew, ground handling).</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/airline/ops#OperatedFlight">
+    <rdfs:subClassOf rdf:resource="https://example.org/airline/ops#Flight"/>
+    <rdfs:label>OperatedFlight</rdfs:label>
+    <rdfs:comment>A flight that actually flew. Only these count towards on-time performance.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/airline/ops#Airport">
+    <rdfs:label>Airport</rdfs:label>
+    <rdfs:comment>A place aircraft take off from and land at, identified by its IATA code.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/airline/ops#Carrier">
+    <rdfs:label>Carrier</rdfs:label>
+    <rdfs:comment>An airline that operates flights.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/airline/ops#MaintenanceEvent">
+    <rdfs:label>MaintenanceEvent</rdfs:label>
+    <rdfs:comment>Unscheduled work on an aircraft that takes it out of service.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/airline/ops#CancelledFlight">
+    <rdfs:subClassOf rdf:resource="https://example.org/airline/ops#Flight"/>
+    <rdfs:label>CancelledFlight</rdfs:label>
+    <rdfs:comment>A flight that did not operate. It has no actual times and no delay.</rdfs:comment>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/airline/ops#undergoes">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#Aircraft"/>
+    <rdfs:range rdf:resource="https://example.org/airline/ops#MaintenanceEvent"/>
+    <rdfs:label>undergoes</rdfs:label>
+    <rdfs:comment>Maintenance work performed on the aircraft.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/airline/ops#ownedBy">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#Aircraft"/>
+    <rdfs:range rdf:resource="https://example.org/airline/ops#Carrier"/>
+    <rdfs:label>ownedBy</rdfs:label>
+    <rdfs:comment>The airline that owns the aircraft.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/airline/ops#hasDelay">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#Flight"/>
+    <rdfs:range rdf:resource="https://example.org/airline/ops#DelayEvent"/>
+    <rdfs:label>hasDelay</rdfs:label>
+    <rdfs:comment>Links a flight to its delay record, when it was 15 or more minutes late.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/airline/ops#operatedBy">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#Flight"/>
+    <rdfs:range rdf:resource="https://example.org/airline/ops#Carrier"/>
+    <rdfs:label>operatedBy</rdfs:label>
+    <rdfs:comment>The airline that operates the flight.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/airline/ops#departsFrom">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#Flight"/>
+    <rdfs:range rdf:resource="https://example.org/airline/ops#Airport"/>
+    <rdfs:label>departsFrom</rdfs:label>
+    <rdfs:comment>The airport the flight takes off from.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/airline/ops#flownBy">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#Flight"/>
+    <rdfs:range rdf:resource="https://example.org/airline/ops#Aircraft"/>
+    <rdfs:label>flownBy</rdfs:label>
+    <rdfs:comment>The aircraft that flew the flight.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/airline/ops#arrivesAt">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#Flight"/>
+    <rdfs:range rdf:resource="https://example.org/airline/ops#Airport"/>
+    <rdfs:label>arrivesAt</rdfs:label>
+    <rdfs:comment>The airport the flight lands at. On-time performance is reported against this airport.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/airline/ops#hasCause">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#DelayEvent"/>
+    <rdfs:range rdf:resource="https://example.org/airline/ops#DelayCause"/>
+    <rdfs:label>hasCause</rdfs:label>
+    <rdfs:comment>The single recorded cause of the delay.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/airline/ops#carrierControllable">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#DelayCause"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label>carrierControllable</rdfs:label>
+    <rdfs:comment>True when the airline could have prevented this kind of delay.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/airline/ops#departureDelayMinutes">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#Flight"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>departureDelayMinutes</rdfs:label>
+    <rdfs:comment>Actual minus scheduled departure in minutes.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/airline/ops#arrivalDelayMinutes">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#Flight"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>arrivalDelayMinutes</rdfs:label>
+    <rdfs:comment>Actual minus scheduled arrival in minutes. Negative means early. A flight is on time when this is under 15.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/airline/ops#hoursOutOfService">
+    <rdfs:domain rdf:resource="https://example.org/airline/ops#MaintenanceEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>hoursOutOfService</rdfs:label>
+    <rdfs:comment>How long the aircraft was unavailable because of this event.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:ee651e87-1479-44b5-894a-2057cd3ca038"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#MaintenanceEvent"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#undergoes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:ee651e87-1479-44b5-894a-2057cd3ca038"/>
+    <owl:annotatedTarget>undergoes</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#undergoes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:e3524e51-8e98-40a9-83dc-144a01ab48d5"/>
+    <owl:annotatedTarget>departsFrom</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#departsFrom"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:6a74c0aa-b39b-4109-a742-ca6f3f177f30"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#OperatedFlight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:f6c447c5-c7d7-44c9-9171-bf6e27f41061"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Airport"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#arrivesAt"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:6373481c-03b1-45a7-9772-bfe2a9a0e19c"/>
+    <owl:annotatedTarget>flownBy</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#flownBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:42ff8102-c5a3-4ed9-8f80-62d3a8d89582"/>
+    <owl:annotatedTarget>A record that a flight arrived 15 minutes or more late, with one cause.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#DelayEvent"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:4048877a-7453-4f3f-a6be-aba7651ed9cb"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#arrivalDelayMinutes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c79cb39d-13b3-4fd7-b5fe-da896caf325d"/>
+    <owl:annotatedTarget>Airport</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Airport"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c79cb39d-13b3-4fd7-b5fe-da896caf325d"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Airport"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:ee651e87-1479-44b5-894a-2057cd3ca038"/>
+    <owl:annotatedTarget>Maintenance work performed on the aircraft.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#undergoes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:f6c447c5-c7d7-44c9-9171-bf6e27f41061"/>
+    <owl:annotatedTarget>arrivesAt</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#arrivesAt"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:4048877a-7453-4f3f-a6be-aba7651ed9cb"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#arrivalDelayMinutes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:1ea195d4-05c3-4451-b945-2886e2efb412"/>
+    <owl:annotatedTarget>The airline that owns the aircraft.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#ownedBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:42ff8102-c5a3-4ed9-8f80-62d3a8d89582"/>
+    <owl:annotatedTarget>DelayEvent</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#DelayEvent"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:c06d2c16-d1b7-4179-bbc2-0d207dce5cc4"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#DelayEvent"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#CarrierControllableDelay"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:b4c0c9aa-10d3-4446-96b2-1dacba445e6c"/>
+    <owl:annotatedTarget>The airline that operates the flight.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#operatedBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:00673414-3a4c-4077-b0ba-3772b1dbea7f"/>
+    <owl:annotatedTarget>A flight that actually flew. Only these count towards on-time performance.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#OperatedFlight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2773129d-05a9-4fa9-9a32-33e0c284f328"/>
+    <owl:annotatedTarget>One scheduled flight leg on one date, from one airport to another.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Flight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:989ce059-4355-4a3a-89c3-dbfa39e6a685"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#CancelledFlight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c5f1ce3c-7ae4-4aa2-a046-42448a4bfe67"/>
+    <owl:annotatedTarget>One physical aircraft, identified by its registration (tail number).</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Aircraft"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:b4c0c9aa-10d3-4446-96b2-1dacba445e6c"/>
+    <owl:annotatedTarget>operatedBy</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#operatedBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:989ce059-4355-4a3a-89c3-dbfa39e6a685"/>
+    <owl:annotatedTarget>A flight that did not operate. It has no actual times and no delay.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#CancelledFlight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:f14cb7f4-081d-4bda-bab2-e87678f021f9"/>
+    <owl:annotatedTarget>Carrier</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Carrier"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:b4c0c9aa-10d3-4446-96b2-1dacba445e6c"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Flight"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#operatedBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:66488d92-ff37-4ed7-b2ed-b082ffade733"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hasDelay"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2d02fa19-3b27-4850-be18-3f6dbc34fd2f"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#MaintenanceEvent"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:691a9918-466e-4706-8ac0-c32717f6f5de"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hoursOutOfService"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:1ea195d4-05c3-4451-b945-2886e2efb412"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#ownedBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:6373481c-03b1-45a7-9772-bfe2a9a0e19c"/>
+    <owl:annotatedTarget>The aircraft that flew the flight.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#flownBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:41bf95c7-ca6f-4f7e-9f68-baa587162413"/>
+    <owl:annotatedTarget>carrierControllable</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#carrierControllable"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:989ce059-4355-4a3a-89c3-dbfa39e6a685"/>
+    <owl:annotatedTarget>CancelledFlight</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#CancelledFlight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:691a9918-466e-4706-8ac0-c32717f6f5de"/>
+    <owl:annotatedTarget>hoursOutOfService</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hoursOutOfService"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:f6c447c5-c7d7-44c9-9171-bf6e27f41061"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Flight"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#arrivesAt"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:41bf95c7-ca6f-4f7e-9f68-baa587162413"/>
+    <owl:annotatedTarget>True when the airline could have prevented this kind of delay.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#carrierControllable"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:4048877a-7453-4f3f-a6be-aba7651ed9cb"/>
+    <owl:annotatedTarget>Actual minus scheduled arrival in minutes. Negative means early. A flight is on time when this is under 15.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#arrivalDelayMinutes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:494facc8-e4f6-4692-911d-54092e2da0a7"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Flight"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#CancelledFlight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:f6c447c5-c7d7-44c9-9171-bf6e27f41061"/>
+    <owl:annotatedTarget>The airport the flight lands at. On-time performance is reported against this airport.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#arrivesAt"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:d2d9bcd3-211f-48da-aeb5-a230fac0a48a"/>
+    <owl:annotatedTarget>A delay the airline itself could have prevented (maintenance, crew, ground handling).</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#CarrierControllableDelay"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c5f1ce3c-7ae4-4aa2-a046-42448a4bfe67"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Aircraft"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:1ea195d4-05c3-4451-b945-2886e2efb412"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Carrier"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#ownedBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:dd91098c-1b28-419c-ada2-e3f96515cbc8"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#departureDelayMinutes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:58bd3f03-622d-4653-9cea-70921672c88b"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#DelayCause"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hasCause"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:41bf95c7-ca6f-4f7e-9f68-baa587162413"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#carrierControllable"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2773129d-05a9-4fa9-9a32-33e0c284f328"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Flight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:66488d92-ff37-4ed7-b2ed-b082ffade733"/>
+    <owl:annotatedTarget>hasDelay</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hasDelay"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:ee651e87-1479-44b5-894a-2057cd3ca038"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#undergoes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:691a9918-466e-4706-8ac0-c32717f6f5de"/>
+    <owl:annotatedTarget>How long the aircraft was unavailable because of this event.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hoursOutOfService"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:66488d92-ff37-4ed7-b2ed-b082ffade733"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#DelayEvent"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hasDelay"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:e3524e51-8e98-40a9-83dc-144a01ab48d5"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#departsFrom"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:d2d9bcd3-211f-48da-aeb5-a230fac0a48a"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#CarrierControllableDelay"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:58bd3f03-622d-4653-9cea-70921672c88b"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hasCause"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:6373481c-03b1-45a7-9772-bfe2a9a0e19c"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Aircraft"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#flownBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:ee651e87-1479-44b5-894a-2057cd3ca038"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Aircraft"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#undergoes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:66488d92-ff37-4ed7-b2ed-b082ffade733"/>
+    <owl:annotatedTarget>Links a flight to its delay record, when it was 15 or more minutes late.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hasDelay"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:dd91098c-1b28-419c-ada2-e3f96515cbc8"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#departureDelayMinutes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:dd91098c-1b28-419c-ada2-e3f96515cbc8"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Flight"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#departureDelayMinutes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:6373481c-03b1-45a7-9772-bfe2a9a0e19c"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#flownBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:454aa72d-48e3-403a-a15b-93013a006650"/>
+    <owl:annotatedTarget>A reason for a delay, such as weather or a technical fault.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#DelayCause"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:dd91098c-1b28-419c-ada2-e3f96515cbc8"/>
+    <owl:annotatedTarget>departureDelayMinutes</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#departureDelayMinutes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:e3524e51-8e98-40a9-83dc-144a01ab48d5"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Flight"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#departsFrom"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2d02fa19-3b27-4850-be18-3f6dbc34fd2f"/>
+    <owl:annotatedTarget>MaintenanceEvent</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#MaintenanceEvent"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:1ea195d4-05c3-4451-b945-2886e2efb412"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Aircraft"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#ownedBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:6a74c0aa-b39b-4109-a742-ca6f3f177f30"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Flight"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#OperatedFlight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:b4c0c9aa-10d3-4446-96b2-1dacba445e6c"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Carrier"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#operatedBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:b4c0c9aa-10d3-4446-96b2-1dacba445e6c"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#operatedBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:e3524e51-8e98-40a9-83dc-144a01ab48d5"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Airport"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#departsFrom"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:00673414-3a4c-4077-b0ba-3772b1dbea7f"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#OperatedFlight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2773129d-05a9-4fa9-9a32-33e0c284f328"/>
+    <owl:annotatedTarget>Flight</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Flight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:f6c447c5-c7d7-44c9-9171-bf6e27f41061"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#arrivesAt"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c79cb39d-13b3-4fd7-b5fe-da896caf325d"/>
+    <owl:annotatedTarget>A place aircraft take off from and land at, identified by its IATA code.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Airport"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:66488d92-ff37-4ed7-b2ed-b082ffade733"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Flight"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hasDelay"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:dd91098c-1b28-419c-ada2-e3f96515cbc8"/>
+    <owl:annotatedTarget>Actual minus scheduled departure in minutes.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#departureDelayMinutes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:6373481c-03b1-45a7-9772-bfe2a9a0e19c"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Flight"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#flownBy"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:f14cb7f4-081d-4bda-bab2-e87678f021f9"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Carrier"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:58bd3f03-622d-4653-9cea-70921672c88b"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#DelayEvent"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hasCause"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2d02fa19-3b27-4850-be18-3f6dbc34fd2f"/>
+    <owl:annotatedTarget>Unscheduled work on an aircraft that takes it out of service.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#MaintenanceEvent"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:d2d9bcd3-211f-48da-aeb5-a230fac0a48a"/>
+    <owl:annotatedTarget>CarrierControllableDelay</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#CarrierControllableDelay"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:454aa72d-48e3-403a-a15b-93013a006650"/>
+    <owl:annotatedTarget>DelayCause</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#DelayCause"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:4048877a-7453-4f3f-a6be-aba7651ed9cb"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#Flight"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#arrivalDelayMinutes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:c06d2c16-d1b7-4179-bbc2-0d207dce5cc4"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#CarrierControllableDelay"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:691a9918-466e-4706-8ac0-c32717f6f5de"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#MaintenanceEvent"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hoursOutOfService"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:58bd3f03-622d-4653-9cea-70921672c88b"/>
+    <owl:annotatedTarget>hasCause</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hasCause"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:454aa72d-48e3-403a-a15b-93013a006650"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#DelayCause"/>
+  </owl:Axiom>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:691a9918-466e-4706-8ac0-c32717f6f5de"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hoursOutOfService"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:41bf95c7-ca6f-4f7e-9f68-baa587162413"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#carrierControllable"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c5f1ce3c-7ae4-4aa2-a046-42448a4bfe67"/>
+    <owl:annotatedTarget>Aircraft</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Aircraft"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:42ff8102-c5a3-4ed9-8f80-62d3a8d89582"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#DelayEvent"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:41bf95c7-ca6f-4f7e-9f68-baa587162413"/>
+    <owl:annotatedTarget rdf:resource="https://example.org/airline/ops#DelayCause"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#domain"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#carrierControllable"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:00673414-3a4c-4077-b0ba-3772b1dbea7f"/>
+    <owl:annotatedTarget>OperatedFlight</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#OperatedFlight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:58bd3f03-622d-4653-9cea-70921672c88b"/>
+    <owl:annotatedTarget>The single recorded cause of the delay.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#hasCause"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:494facc8-e4f6-4692-911d-54092e2da0a7"/>
+    <owl:annotatedTarget rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#CancelledFlight"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:4048877a-7453-4f3f-a6be-aba7651ed9cb"/>
+    <owl:annotatedTarget>arrivalDelayMinutes</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#arrivalDelayMinutes"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:e3524e51-8e98-40a9-83dc-144a01ab48d5"/>
+    <owl:annotatedTarget>The airport the flight takes off from.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#departsFrom"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:f14cb7f4-081d-4bda-bab2-e87678f021f9"/>
+    <owl:annotatedTarget>An airline that operates flights.</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#Carrier"/>
+  </owl:Axiom>
+  <owl:Axiom>
+    <dct:source rdf:resource="urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:1ea195d4-05c3-4451-b945-2886e2efb412"/>
+    <owl:annotatedTarget>ownedBy</owl:annotatedTarget>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+    <owl:annotatedSource rdf:resource="https://example.org/airline/ops#ownedBy"/>
+  </owl:Axiom>
+</rdf:RDF>

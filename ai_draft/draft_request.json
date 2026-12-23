@@ -1,0 +1,8 @@
+{
+  "glossary": "Retail Business Glossary",
+  "changeSetName": "ai_draft_outlet_distributor",
+  "displayName": "AI draft: outlet and distributor",
+  "description": "Test draft, not applied.",
+  "domainDescription": "Retail distribution. Outlets place orders with distributors. Orders contain products. A distributor supplies many outlets.",
+  "maxConcepts": 6
+}

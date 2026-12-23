@@ -1,0 +1,272 @@
+{
+  "modelId": "apac.amazon.nova-micro-v1:0",
+  "generatedAt": 1798004118169,
+  "draft": {
+    "name": "ai_draft_outlet_distributor",
+    "displayName": "AI draft: outlet and distributor",
+    "description": "Test draft, not applied.",
+    "glossaries": [
+      "Retail Business Glossary"
+    ],
+    "state": "DRAFT",
+    "operations": [
+      {
+        "id": "5f189716-b06c-4d11-b16d-2680c5a33cf5",
+        "operationType": "CREATE_TERM",
+        "term": {
+          "id": "af72baf9-3c11-4371-ad6b-0dac203560a9",
+          "name": "retail_business",
+          "displayName": "Retail Business",
+          "description": "Retail distribution. Outlets place orders with distributors. Orders contain products. A distributor supplies many outlets.",
+          "fullyQualifiedName": "Retail Business Glossary.retail_business",
+          "synonyms": [],
+          "glossary": {
+            "id": "bbfc6101-398e-4606-9a04-3a8ea070a7d1",
+            "type": "glossary",
+            "name": "Retail Business Glossary",
+            "fullyQualifiedName": "Retail Business Glossary",
+            "description": "<p>Agreed business definitions for retail distribution: the trading parties (distributors, outlets, customers), the commercial documents (orders, invoices, credit notes), field sales execution (beats, visits, targets) and logistics (shipments, lanes, stock). Each term is linked to the tables that hold its data.</p>",
+            "displayName": "Retail Business Glossary",
+            "deleted": false
+          },
+          "relatedTerms": [],
+          "references": [],
+          "conceptMappings": [],
+          "version": 0.1,
+          "tags": [],
+          "entityStatus": "Draft",
+          "deleted": false,
+          "provider": "user",
+          "mutuallyExclusive": false
+        },
+        "sourceMemoryIds": [],
+        "confidence": 0.95,
+        "rationale": "Central concept encompassing the entire retail distribution process.",
+        "state": "ACTIVE",
+        "requiresConceptIris": []
+      },
+      {
+        "id": "8568135d-3510-4644-bc34-2ee220beabba",
+        "operationType": "CREATE_TERM",
+        "term": {
+          "id": "a4c325df-5425-454d-885c-6771db938439",
+          "name": "retail_outlet",
+          "displayName": "Retail Outlet",
+          "description": "A store or shop that sells goods directly to consumers.",
+          "fullyQualifiedName": "Retail Business Glossary.retail_business.retail_outlet",
+          "synonyms": [],
+          "glossary": {
+            "id": "bbfc6101-398e-4606-9a04-3a8ea070a7d1",
+            "type": "glossary",
+            "name": "Retail Business Glossary",
+            "fullyQualifiedName": "Retail Business Glossary",
+            "description": "<p>Agreed business definitions for retail distribution: the trading parties (distributors, outlets, customers), the commercial documents (orders, invoices, credit notes), field sales execution (beats, visits, targets) and logistics (shipments, lanes, stock). Each term is linked to the tables that hold its data.</p>",
+            "displayName": "Retail Business Glossary",
+            "deleted": false
+          },
+          "parent": {
+            "id": "af72baf9-3c11-4371-ad6b-0dac203560a9",
+            "type": "glossaryTerm",
+            "name": "retail_business",
+            "fullyQualifiedName": "Retail Business Glossary.retail_business",
+            "description": "Retail distribution. Outlets place orders with distributors. Orders contain products. A distributor supplies many outlets.",
+            "displayName": "Retail Business",
+            "deleted": false
+          },
+          "relatedTerms": [],
+          "references": [],
+          "conceptMappings": [],
+          "version": 0.1,
+          "tags": [],
+          "entityStatus": "Draft",
+          "deleted": false,
+          "provider": "user",
+          "mutuallyExclusive": false
+        },
+        "sourceMemoryIds": [],
+        "confidence": 0.9,
+        "rationale": "A fundamental part of the retail business, where products are sold to end customers.",
+        "state": "ACTIVE",
+        "requiresConceptIris": []
+      },
+      {
+        "id": "6fd86f26-28db-42ee-9f10-f8e19aa23ea3",
+        "operationType": "CREATE_TERM",
+        "term": {
+          "id": "1977aac7-1301-4610-858a-5e25bb3f1978",
+          "name": "distributor",
+          "displayName": "Distributor",
+          "description": "A company that supplies products to retail outlets.",
+          "fullyQualifiedName": "Retail Business Glossary.retail_business.distributor",
+          "synonyms": [],
+          "glossary": {
+            "id": "bbfc6101-398e-4606-9a04-3a8ea070a7d1",
+            "type": "glossary",
+            "name": "Retail Business Glossary",
+            "fullyQualifiedName": "Retail Business Glossary",
+            "description": "<p>Agreed business definitions for retail distribution: the trading parties (distributors, outlets, customers), the commercial documents (orders, invoices, credit notes), field sales execution (beats, visits, targets) and logistics (shipments, lanes, stock). Each term is linked to the tables that hold its data.</p>",
+            "displayName": "Retail Business Glossary",
+            "deleted": false
+          },
+          "parent": {
+            "id": "af72baf9-3c11-4371-ad6b-0dac203560a9",
+            "type": "glossaryTerm",
+            "name": "retail_business",
+            "fullyQualifiedName": "Retail Business Glossary.retail_business",
+            "description": "Retail distribution. Outlets place orders with distributors. Orders contain products. A distributor supplies many outlets.",
+            "displayName": "Retail Business",
+            "deleted": false
+          },
+          "relatedTerms": [],
+          "references": [],
+          "conceptMappings": [],
+          "version": 0.1,
+          "tags": [],
+          "entityStatus": "Draft",
+          "deleted": false,
+          "provider": "user",
+          "mutuallyExclusive": false
+        },
+        "sourceMemoryIds": [],
+        "confidence": 0.85,
+        "rationale": "Acts as an intermediary between manufacturers and retail outlets.",
+        "state": "ACTIVE",
+        "requiresConceptIris": []
+      },
+      {
+        "id": "91c8d4af-0c49-42ca-a94a-17487add8eb8",
+        "operationType": "CREATE_TERM",
+        "term": {
+          "id": "ed9b6a22-2b25-4c48-b44d-9d8479d8b466",
+          "name": "order",
+          "displayName": "Order",
+          "description": "A request from a retail outlet to a distributor for products.",
+          "fullyQualifiedName": "Retail Business Glossary.retail_business.order",
+          "synonyms": [],
+          "glossary": {
+            "id": "bbfc6101-398e-4606-9a04-3a8ea070a7d1",
+            "type": "glossary",
+            "name": "Retail Business Glossary",
+            "fullyQualifiedName": "Retail Business Glossary",
+            "description": "<p>Agreed business definitions for retail distribution: the trading parties (distributors, outlets, customers), the commercial documents (orders, invoices, credit notes), field sales execution (beats, visits, targets) and logistics (shipments, lanes, stock). Each term is linked to the tables that hold its data.</p>",
+            "displayName": "Retail Business Glossary",
+            "deleted": false
+          },
+          "parent": {
+            "id": "af72baf9-3c11-4371-ad6b-0dac203560a9",
+            "type": "glossaryTerm",
+            "name": "retail_business",
+            "fullyQualifiedName": "Retail Business Glossary.retail_business",
+            "description": "Retail distribution. Outlets place orders with distributors. Orders contain products. A distributor supplies many outlets.",
+            "displayName": "Retail Business",
+            "deleted": false
+          },
+          "relatedTerms": [],
+          "references": [],
+          "conceptMappings": [],
+          "version": 0.1,
+          "tags": [],
+          "entityStatus": "Draft",
+          "deleted": false,
+          "provider": "user",
+          "mutuallyExclusive": false
+        },
+        "sourceMemoryIds": [],
+        "confidence": 0.8,
+        "rationale": "A key transaction in the retail supply chain.",
+        "state": "ACTIVE",
+        "requiresConceptIris": []
+      },
+      {
+        "id": "e6fbfc79-985c-48eb-bfac-9b4abcf12dd0",
+        "operationType": "CREATE_TERM",
+        "term": {
+          "id": "0178e51f-5ddb-49e5-ac19-58c010fdcb7b",
+          "name": "product",
+          "displayName": "Product",
+          "description": "An item that is manufactured or grown to be sold to consumers.",
+          "fullyQualifiedName": "Retail Business Glossary.retail_business.order.product",
+          "synonyms": [],
+          "glossary": {
+            "id": "bbfc6101-398e-4606-9a04-3a8ea070a7d1",
+            "type": "glossary",
+            "name": "Retail Business Glossary",
+            "fullyQualifiedName": "Retail Business Glossary",
+            "description": "<p>Agreed business definitions for retail distribution: the trading parties (distributors, outlets, customers), the commercial documents (orders, invoices, credit notes), field sales execution (beats, visits, targets) and logistics (shipments, lanes, stock). Each term is linked to the tables that hold its data.</p>",
+            "displayName": "Retail Business Glossary",
+            "deleted": false
+          },
+          "parent": {
+            "id": "ed9b6a22-2b25-4c48-b44d-9d8479d8b466",
+            "type": "glossaryTerm",
+            "name": "order",
+            "fullyQualifiedName": "Retail Business Glossary.retail_business.order",
+            "description": "A request from a retail outlet to a distributor for products.",
+            "displayName": "Order",
+            "deleted": false
+          },
+          "relatedTerms": [],
+          "references": [],
+          "conceptMappings": [],
+          "version": 0.1,
+          "tags": [],
+          "entityStatus": "Draft",
+          "deleted": false,
+          "provider": "user",
+          "mutuallyExclusive": false
+        },
+        "sourceMemoryIds": [],
+        "confidence": 0.75,
+        "rationale": "The core item being ordered and distributed in the retail business.",
+        "state": "ACTIVE",
+        "requiresConceptIris": []
+      },
+      {
+        "id": "50c86e3d-0038-4df6-8cb5-2ee837b8f410",
+        "operationType": "CREATE_TERM",
+        "term": {
+          "id": "7f5ebf39-935f-42f7-9770-1ab0fef28b50",
+          "name": "supply_chain",
+          "displayName": "Supply Chain",
+          "description": "The flow of goods from manufacturers to distributors to retail outlets.",
+          "fullyQualifiedName": "Retail Business Glossary.retail_business.supply_chain",
+          "synonyms": [],
+          "glossary": {
+            "id": "bbfc6101-398e-4606-9a04-3a8ea070a7d1",
+            "type": "glossary",
+            "name": "Retail Business Glossary",
+            "fullyQualifiedName": "Retail Business Glossary",
+            "description": "<p>Agreed business definitions for retail distribution: the trading parties (distributors, outlets, customers), the commercial documents (orders, invoices, credit notes), field sales execution (beats, visits, targets) and logistics (shipments, lanes, stock). Each term is linked to the tables that hold its data.</p>",
+            "displayName": "Retail Business Glossary",
+            "deleted": false
+          },
+          "parent": {
+            "id": "af72baf9-3c11-4371-ad6b-0dac203560a9",
+            "type": "glossaryTerm",
+            "name": "retail_business",
+            "fullyQualifiedName": "Retail Business Glossary.retail_business",
+            "description": "Retail distribution. Outlets place orders with distributors. Orders contain products. A distributor supplies many outlets.",
+            "displayName": "Retail Business",
+            "deleted": false
+          },
+          "relatedTerms": [],
+          "references": [],
+          "conceptMappings": [],
+          "version": 0.1,
+          "tags": [],
+          "entityStatus": "Draft",
+          "deleted": false,
+          "provider": "user",
+          "mutuallyExclusive": false
+        },
+        "sourceMemoryIds": [],
+        "confidence": 0.7,
+        "rationale": "Encompasses the entire process from manufacturing to retail sales.",
+        "state": "ACTIVE",
+        "requiresConceptIris": []
+      }
+    ],
+    "undoCursor": 6,
+    "provider": "user"
+  }
+}

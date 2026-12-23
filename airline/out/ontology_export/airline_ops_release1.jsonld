@@ -1,0 +1,1687 @@
+{
+    "@graph": [
+        {
+            "@id": "_:4daacc58-096c-40a7-86b1-58e4bbeafbff",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:6373481c-03b1-45a7-9772-bfe2a9a0e19c"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:ObjectProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#flownBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#flownBy",
+            "@type": "owl:ObjectProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "rdfs:range": {
+                "@id": "https://example.org/airline/ops#Aircraft"
+            },
+            "rdfs:label": "flownBy",
+            "rdfs:comment": "The aircraft that flew the flight."
+        },
+        {
+            "@id": "_:61a9fe49-3e77-4ba6-a763-098ea6e45296",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:4048877a-7453-4f3f-a6be-aba7651ed9cb"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:DatatypeProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#arrivalDelayMinutes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#arrivalDelayMinutes",
+            "@type": "owl:DatatypeProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "rdfs:range": {
+                "@id": "xsd:integer"
+            },
+            "rdfs:label": "arrivalDelayMinutes",
+            "rdfs:comment": "Actual minus scheduled arrival in minutes. Negative means early. A flight is on time when this is under 15."
+        },
+        {
+            "@id": "_:30c2eaa3-c18a-4a8b-85ae-dc15e603bdf9",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:d2d9bcd3-211f-48da-aeb5-a230fac0a48a"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#CarrierControllableDelay"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#CarrierControllableDelay",
+            "rdfs:subClassOf": {
+                "@id": "https://example.org/airline/ops#DelayEvent"
+            },
+            "@type": "owl:Class",
+            "rdfs:label": "CarrierControllableDelay",
+            "rdfs:comment": "A delay the airline itself could have prevented (maintenance, crew, ground handling)."
+        },
+        {
+            "@id": "_:d29aad05-d7e0-4fcd-9455-d7f73afd5b95",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:989ce059-4355-4a3a-89c3-dbfa39e6a685"
+            },
+            "owl:annotatedTarget": "A flight that did not operate. It has no actual times and no delay.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#CancelledFlight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#CancelledFlight",
+            "rdfs:subClassOf": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "@type": "owl:Class",
+            "rdfs:label": "CancelledFlight",
+            "rdfs:comment": "A flight that did not operate. It has no actual times and no delay."
+        },
+        {
+            "@id": "_:ed90f75f-2e58-42a5-8e10-4079abfaf186",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:6373481c-03b1-45a7-9772-bfe2a9a0e19c"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#flownBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#Flight",
+            "@type": "owl:Class",
+            "rdfs:label": "Flight",
+            "rdfs:comment": "One scheduled flight leg on one date, from one airport to another."
+        },
+        {
+            "@id": "_:56e586bb-db1c-421b-9aac-ad9eecf69873",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c79cb39d-13b3-4fd7-b5fe-da896caf325d"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Airport"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#Airport",
+            "@type": "owl:Class",
+            "rdfs:label": "Airport",
+            "rdfs:comment": "A place aircraft take off from and land at, identified by its IATA code."
+        },
+        {
+            "@id": "https://example.org/airline/ops#hasDelay",
+            "@type": "owl:ObjectProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "rdfs:range": {
+                "@id": "https://example.org/airline/ops#DelayEvent"
+            },
+            "rdfs:label": "hasDelay",
+            "rdfs:comment": "Links a flight to its delay record, when it was 15 or more minutes late."
+        },
+        {
+            "@id": "https://example.org/airline/ops#DelayEvent",
+            "@type": "owl:Class",
+            "rdfs:label": "DelayEvent",
+            "rdfs:comment": "A record that a flight arrived 15 minutes or more late, with one cause."
+        },
+        {
+            "@id": "_:72a89630-178b-4254-87e0-0b8e082515cf",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:6373481c-03b1-45a7-9772-bfe2a9a0e19c"
+            },
+            "owl:annotatedTarget": "flownBy",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#flownBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:fe47a374-b2d7-43ee-bb9b-d5c2250136ca",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:ee651e87-1479-44b5-894a-2057cd3ca038"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#MaintenanceEvent"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#undergoes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#MaintenanceEvent",
+            "@type": "owl:Class",
+            "rdfs:label": "MaintenanceEvent",
+            "rdfs:comment": "Unscheduled work on an aircraft that takes it out of service."
+        },
+        {
+            "@id": "https://example.org/airline/ops#undergoes",
+            "@type": "owl:ObjectProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#Aircraft"
+            },
+            "rdfs:range": {
+                "@id": "https://example.org/airline/ops#MaintenanceEvent"
+            },
+            "rdfs:label": "undergoes",
+            "rdfs:comment": "Maintenance work performed on the aircraft."
+        },
+        {
+            "@id": "_:5efac358-2be1-4174-a532-679f8f21dfef",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:454aa72d-48e3-403a-a15b-93013a006650"
+            },
+            "owl:annotatedTarget": "DelayCause",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#DelayCause"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#DelayCause",
+            "@type": "owl:Class",
+            "rdfs:label": "DelayCause",
+            "rdfs:comment": "A reason for a delay, such as weather or a technical fault."
+        },
+        {
+            "@id": "_:9964ea43-af83-4d57-8310-afc507e1c53c",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:dd91098c-1b28-419c-ada2-e3f96515cbc8"
+            },
+            "owl:annotatedTarget": {
+                "@id": "xsd:integer"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#departureDelayMinutes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#departureDelayMinutes",
+            "@type": "owl:DatatypeProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "rdfs:range": {
+                "@id": "xsd:integer"
+            },
+            "rdfs:label": "departureDelayMinutes",
+            "rdfs:comment": "Actual minus scheduled departure in minutes."
+        },
+        {
+            "@id": "https://example.org/airline/ops#OperatedFlight",
+            "rdfs:subClassOf": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "@type": "owl:Class",
+            "rdfs:label": "OperatedFlight",
+            "rdfs:comment": "A flight that actually flew. Only these count towards on-time performance."
+        },
+        {
+            "@id": "_:ace74cde-5572-4b64-bd8c-3995aa952b26",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:f14cb7f4-081d-4bda-bab2-e87678f021f9"
+            },
+            "owl:annotatedTarget": "An airline that operates flights.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Carrier"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#Carrier",
+            "@type": "owl:Class",
+            "rdfs:label": "Carrier",
+            "rdfs:comment": "An airline that operates flights."
+        },
+        {
+            "@id": "_:294685ab-8607-44d3-9658-be50abcb4f34",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:1ea195d4-05c3-4451-b945-2886e2efb412"
+            },
+            "owl:annotatedTarget": "The airline that owns the aircraft.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#ownedBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#ownedBy",
+            "@type": "owl:ObjectProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#Aircraft"
+            },
+            "rdfs:range": {
+                "@id": "https://example.org/airline/ops#Carrier"
+            },
+            "rdfs:label": "ownedBy",
+            "rdfs:comment": "The airline that owns the aircraft."
+        },
+        {
+            "@id": "_:2742f0d0-4f76-400f-83d0-a87ba71bf257",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:dd91098c-1b28-419c-ada2-e3f96515cbc8"
+            },
+            "owl:annotatedTarget": "departureDelayMinutes",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#departureDelayMinutes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:558e7777-f976-4104-b72b-e92d3eec292b",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:42ff8102-c5a3-4ed9-8f80-62d3a8d89582"
+            },
+            "owl:annotatedTarget": "DelayEvent",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#DelayEvent"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:5ba7b3dd-4188-4b6f-a82e-49421a8cc88a",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:d2d9bcd3-211f-48da-aeb5-a230fac0a48a"
+            },
+            "owl:annotatedTarget": "A delay the airline itself could have prevented (maintenance, crew, ground handling).",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#CarrierControllableDelay"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:f5b99647-ff35-4d52-b0a2-437227649793",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:691a9918-466e-4706-8ac0-c32717f6f5de"
+            },
+            "owl:annotatedTarget": {
+                "@id": "xsd:integer"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hoursOutOfService"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#hoursOutOfService",
+            "@type": "owl:DatatypeProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#MaintenanceEvent"
+            },
+            "rdfs:range": {
+                "@id": "xsd:integer"
+            },
+            "rdfs:label": "hoursOutOfService",
+            "rdfs:comment": "How long the aircraft was unavailable because of this event."
+        },
+        {
+            "@id": "_:3b6d6638-b9b9-46d0-b1e8-76fefe9d0a13",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:e3524e51-8e98-40a9-83dc-144a01ab48d5"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#departsFrom"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#departsFrom",
+            "@type": "owl:ObjectProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "rdfs:range": {
+                "@id": "https://example.org/airline/ops#Airport"
+            },
+            "rdfs:label": "departsFrom",
+            "rdfs:comment": "The airport the flight takes off from."
+        },
+        {
+            "@id": "_:13d5e73e-8c88-45e4-9d1d-43fb401268fe",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2d02fa19-3b27-4850-be18-3f6dbc34fd2f"
+            },
+            "owl:annotatedTarget": "Unscheduled work on an aircraft that takes it out of service.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#MaintenanceEvent"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:78eee2a7-aac9-4255-805c-f6c00393fdad",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:66488d92-ff37-4ed7-b2ed-b082ffade733"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#DelayEvent"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hasDelay"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:6be86357-2889-4634-90af-5e2fa7982e3e",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:b4c0c9aa-10d3-4446-96b2-1dacba445e6c"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:ObjectProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#operatedBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#operatedBy",
+            "@type": "owl:ObjectProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "rdfs:range": {
+                "@id": "https://example.org/airline/ops#Carrier"
+            },
+            "rdfs:label": "operatedBy",
+            "rdfs:comment": "The airline that operates the flight."
+        },
+        {
+            "@id": "_:c21580e4-d141-4b3c-acdc-df181e62a21a",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:d2d9bcd3-211f-48da-aeb5-a230fac0a48a"
+            },
+            "owl:annotatedTarget": "CarrierControllableDelay",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#CarrierControllableDelay"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:2999afc2-55b5-472e-ba0f-4d167ef19b2d",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2773129d-05a9-4fa9-9a32-33e0c284f328"
+            },
+            "owl:annotatedTarget": "One scheduled flight leg on one date, from one airport to another.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:ea38169e-3a9b-47f0-8c38-a94a061df220",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:c06d2c16-d1b7-4179-bbc2-0d207dce5cc4"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#CarrierControllableDelay"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:7b0fc8f4-3e7b-460a-b1a1-de676d0485de",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c5f1ce3c-7ae4-4aa2-a046-42448a4bfe67"
+            },
+            "owl:annotatedTarget": "One physical aircraft, identified by its registration (tail number).",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Aircraft"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#Aircraft",
+            "@type": "owl:Class",
+            "rdfs:label": "Aircraft",
+            "rdfs:comment": "One physical aircraft, identified by its registration (tail number)."
+        },
+        {
+            "@id": "_:ba5deacf-d418-432c-b3a9-075192140091",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:454aa72d-48e3-403a-a15b-93013a006650"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#DelayCause"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:ceefea18-6ad4-4739-a57b-c11954b70764",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:00673414-3a4c-4077-b0ba-3772b1dbea7f"
+            },
+            "owl:annotatedTarget": "A flight that actually flew. Only these count towards on-time performance.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#OperatedFlight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:5a057e78-56f8-442c-bb57-b5d189cb9db1",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:58bd3f03-622d-4653-9cea-70921672c88b"
+            },
+            "owl:annotatedTarget": "The single recorded cause of the delay.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hasCause"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#hasCause",
+            "@type": "owl:ObjectProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#DelayEvent"
+            },
+            "rdfs:range": {
+                "@id": "https://example.org/airline/ops#DelayCause"
+            },
+            "rdfs:label": "hasCause",
+            "rdfs:comment": "The single recorded cause of the delay."
+        },
+        {
+            "@id": "_:a907e986-3c06-4f4e-acbf-b14fe22d821f",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c5f1ce3c-7ae4-4aa2-a046-42448a4bfe67"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Aircraft"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:e19406d6-5568-43eb-835d-c5816b2df78c",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:494facc8-e4f6-4692-911d-54092e2da0a7"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#CancelledFlight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:e705cb04-2c5c-4e48-a14b-1e08f7ae6573",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:4048877a-7453-4f3f-a6be-aba7651ed9cb"
+            },
+            "owl:annotatedTarget": {
+                "@id": "xsd:integer"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#arrivalDelayMinutes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:f64f4935-6675-495d-8f29-3969c1c962d3",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:691a9918-466e-4706-8ac0-c32717f6f5de"
+            },
+            "owl:annotatedTarget": "How long the aircraft was unavailable because of this event.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hoursOutOfService"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:f38ba1bb-0aae-4f1b-899e-aa6df145dfeb",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:f14cb7f4-081d-4bda-bab2-e87678f021f9"
+            },
+            "owl:annotatedTarget": "Carrier",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Carrier"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:5b04adef-c3b1-41ba-b379-d102cb8ed6d5",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:ee651e87-1479-44b5-894a-2057cd3ca038"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Aircraft"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#undergoes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:d2165af8-2e77-436a-afce-4ee687c713c1",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:f6c447c5-c7d7-44c9-9171-bf6e27f41061"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#arrivesAt"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#arrivesAt",
+            "@type": "owl:ObjectProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "rdfs:range": {
+                "@id": "https://example.org/airline/ops#Airport"
+            },
+            "rdfs:label": "arrivesAt",
+            "rdfs:comment": "The airport the flight lands at. On-time performance is reported against this airport."
+        },
+        {
+            "@id": "_:3cd17e15-800f-4931-b647-735d9bd481f4",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2d02fa19-3b27-4850-be18-3f6dbc34fd2f"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#MaintenanceEvent"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:2dcb5128-4d3c-4b00-90d9-ede72d52f028",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:ee651e87-1479-44b5-894a-2057cd3ca038"
+            },
+            "owl:annotatedTarget": "undergoes",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#undergoes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:c35259a8-d167-4502-b9ff-a4e0821a3219",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2773129d-05a9-4fa9-9a32-33e0c284f328"
+            },
+            "owl:annotatedTarget": "Flight",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:17251656-7a99-41f5-9071-4bc4383bbe36",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:00673414-3a4c-4077-b0ba-3772b1dbea7f"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#OperatedFlight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:7ea41ff0-187d-4312-b10b-93fb8ee4c9ef",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:dd91098c-1b28-419c-ada2-e3f96515cbc8"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:DatatypeProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#departureDelayMinutes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:c09f1b14-cb99-48c1-b66f-7d0c8dc8742d",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:b4c0c9aa-10d3-4446-96b2-1dacba445e6c"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Carrier"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#operatedBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:d0d7086d-5bcf-4396-bf86-e8985cf7175c",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c79cb39d-13b3-4fd7-b5fe-da896caf325d"
+            },
+            "owl:annotatedTarget": "Airport",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Airport"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:183d6e7d-747c-4954-8c79-6c90fef03dfe",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:58bd3f03-622d-4653-9cea-70921672c88b"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#DelayCause"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hasCause"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:3213c03f-9da4-4aa6-93c8-6d30903a091a",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:4048877a-7453-4f3f-a6be-aba7651ed9cb"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#arrivalDelayMinutes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:242a9afd-0e19-4630-b471-a485dd24dd35",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:b4c0c9aa-10d3-4446-96b2-1dacba445e6c"
+            },
+            "owl:annotatedTarget": "operatedBy",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#operatedBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:a3ddaa6f-ec85-4b78-a494-0b86bbf8d8d5",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:66488d92-ff37-4ed7-b2ed-b082ffade733"
+            },
+            "owl:annotatedTarget": "hasDelay",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hasDelay"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:2e8e1c98-9e2d-4965-a101-8b1853cccb38",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2d02fa19-3b27-4850-be18-3f6dbc34fd2f"
+            },
+            "owl:annotatedTarget": "MaintenanceEvent",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#MaintenanceEvent"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:aa2f4188-3c45-4dcf-a7ec-e37c0a48ebfa",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:1ea195d4-05c3-4451-b945-2886e2efb412"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:ObjectProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#ownedBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:e9441507-6adb-4193-bc59-6917a109f372",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:6a74c0aa-b39b-4109-a742-ca6f3f177f30"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#OperatedFlight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:e316522f-8ad1-418e-85ee-c69107c64061",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c79cb39d-13b3-4fd7-b5fe-da896caf325d"
+            },
+            "owl:annotatedTarget": "A place aircraft take off from and land at, identified by its IATA code.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Airport"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:f6f1e9b9-5bba-4be2-b1ad-42fcc4119bd7",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:00673414-3a4c-4077-b0ba-3772b1dbea7f"
+            },
+            "owl:annotatedTarget": "OperatedFlight",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#OperatedFlight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:5b0de04c-bbaa-45b3-877b-62e7825767e8",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:1ea195d4-05c3-4451-b945-2886e2efb412"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Aircraft"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#ownedBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:226772b2-4594-403e-95ab-52a42ce8c916",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:4048877a-7453-4f3f-a6be-aba7651ed9cb"
+            },
+            "owl:annotatedTarget": "Actual minus scheduled arrival in minutes. Negative means early. A flight is on time when this is under 15.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#arrivalDelayMinutes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:77278f97-cb2f-4ab9-aabe-6875c9c433bf",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:1ea195d4-05c3-4451-b945-2886e2efb412"
+            },
+            "owl:annotatedTarget": "ownedBy",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#ownedBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:2b9f5113-a388-4b9d-8682-4d261951d3f4",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:e3524e51-8e98-40a9-83dc-144a01ab48d5"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:ObjectProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#departsFrom"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:b0f5e687-0d36-42da-99ac-e489214822c1",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:dd91098c-1b28-419c-ada2-e3f96515cbc8"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#departureDelayMinutes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:df0a69ad-b0ab-4657-8119-f47b1e7fa980",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:e3524e51-8e98-40a9-83dc-144a01ab48d5"
+            },
+            "owl:annotatedTarget": "The airport the flight takes off from.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#departsFrom"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:a3e9fc8c-6bc7-4ec2-ad7c-8a0af198c252",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:989ce059-4355-4a3a-89c3-dbfa39e6a685"
+            },
+            "owl:annotatedTarget": "CancelledFlight",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#CancelledFlight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:c0750969-6f78-46c1-a6bb-bf11eecbd393",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:4048877a-7453-4f3f-a6be-aba7651ed9cb"
+            },
+            "owl:annotatedTarget": "arrivalDelayMinutes",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#arrivalDelayMinutes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:7cffd057-1797-4a42-9251-8fc1ffe71111",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:691a9918-466e-4706-8ac0-c32717f6f5de"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#MaintenanceEvent"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hoursOutOfService"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:c7b598b5-28a6-4f43-9bfb-8d45b4c075b0",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:f6c447c5-c7d7-44c9-9171-bf6e27f41061"
+            },
+            "owl:annotatedTarget": "arrivesAt",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#arrivesAt"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:07a7393a-2e29-408d-9bf1-ed63bb6ab20b",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:1ea195d4-05c3-4451-b945-2886e2efb412"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Carrier"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#ownedBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:88a4cb4a-ca01-464c-8969-b25a0c14f8d0",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:c5f1ce3c-7ae4-4aa2-a046-42448a4bfe67"
+            },
+            "owl:annotatedTarget": "Aircraft",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Aircraft"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:fff9ca86-23df-436c-88ee-a4c36e77071b",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:6a74c0aa-b39b-4109-a742-ca6f3f177f30"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:subClassOf"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#OperatedFlight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "dct:source",
+            "@type": "owl:AnnotationProperty"
+        },
+        {
+            "@id": "_:04fb4940-f091-4324-abb0-a2c3bf10c0b9",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:41bf95c7-ca6f-4f7e-9f68-baa587162413"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#DelayCause"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#carrierControllable"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops#carrierControllable",
+            "@type": "owl:DatatypeProperty",
+            "rdfs:domain": {
+                "@id": "https://example.org/airline/ops#DelayCause"
+            },
+            "rdfs:range": {
+                "@id": "xsd:boolean"
+            },
+            "rdfs:label": "carrierControllable",
+            "rdfs:comment": "True when the airline could have prevented this kind of delay."
+        },
+        {
+            "@id": "_:e984a402-1198-4e26-8a17-80819e159226",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:41bf95c7-ca6f-4f7e-9f68-baa587162413"
+            },
+            "owl:annotatedTarget": {
+                "@id": "xsd:boolean"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#carrierControllable"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:64c27bc8-2646-442f-8091-a73613fb44f9",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:f14cb7f4-081d-4bda-bab2-e87678f021f9"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Carrier"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:d6f04a42-dde7-4b43-99dc-92d08905da0f",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:ee651e87-1479-44b5-894a-2057cd3ca038"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:ObjectProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#undergoes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:e65f6958-a2aa-479d-ae7d-0162927ec9b6",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:e3524e51-8e98-40a9-83dc-144a01ab48d5"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Airport"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#departsFrom"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:4d8ac74a-f421-4441-b246-8df6ed06cb08",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:b4c0c9aa-10d3-4446-96b2-1dacba445e6c"
+            },
+            "owl:annotatedTarget": "The airline that operates the flight.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#operatedBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:1219e847-0a3b-4d66-b806-3d1d507f9516",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:454aa72d-48e3-403a-a15b-93013a006650"
+            },
+            "owl:annotatedTarget": "A reason for a delay, such as weather or a technical fault.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#DelayCause"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:aab60e17-37a7-4979-9d9d-a5d3c8651187",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:6373481c-03b1-45a7-9772-bfe2a9a0e19c"
+            },
+            "owl:annotatedTarget": "The aircraft that flew the flight.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#flownBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:238df6d9-74eb-4c06-81d3-6af9c6a0db4a",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:f6c447c5-c7d7-44c9-9171-bf6e27f41061"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Airport"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#arrivesAt"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:e2776d0b-af61-4d58-bd34-e360789ae2ac",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:691a9918-466e-4706-8ac0-c32717f6f5de"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:DatatypeProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hoursOutOfService"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:483092c5-d23d-4060-ac68-4396e7dbc84c",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:e3524e51-8e98-40a9-83dc-144a01ab48d5"
+            },
+            "owl:annotatedTarget": "departsFrom",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#departsFrom"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:c4ade96a-b070-4d69-8be5-64695165d6dc",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:ee651e87-1479-44b5-894a-2057cd3ca038"
+            },
+            "owl:annotatedTarget": "Maintenance work performed on the aircraft.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#undergoes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:3b01e6dc-e743-4cc3-b2bc-366876a41eb9",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:dd91098c-1b28-419c-ada2-e3f96515cbc8"
+            },
+            "owl:annotatedTarget": "Actual minus scheduled departure in minutes.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#departureDelayMinutes"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:e6a90642-32f2-49ad-b43e-f8c292f2ebd5",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:494facc8-e4f6-4692-911d-54092e2da0a7"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:subClassOf"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#CancelledFlight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "https://example.org/airline/ops",
+            "@type": "owl:Ontology",
+            "owl:versionIRI": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5"
+            },
+            "rdfs:label": "Airline Operations",
+            "rdfs:comment": "Business vocabulary for airline on-time performance: flights, airports, aircraft, delays and their causes."
+        },
+        {
+            "@id": "_:85a9cb8b-52a9-4fa6-9339-377b3009609c",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:42ff8102-c5a3-4ed9-8f80-62d3a8d89582"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#DelayEvent"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:ce839a26-849f-498b-bbcb-709b3fa8a51b",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:58bd3f03-622d-4653-9cea-70921672c88b"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:ObjectProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hasCause"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:9155cdd4-4d0e-474d-a2a1-9108539b1d41",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:58bd3f03-622d-4653-9cea-70921672c88b"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#DelayEvent"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hasCause"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:08902f0a-8fd4-4df4-aa5b-bdad2a39a4f3",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:989ce059-4355-4a3a-89c3-dbfa39e6a685"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#CancelledFlight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:d646f700-25c5-489c-b401-7d0099f8ff80",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:AXIOM:c06d2c16-d1b7-4179-bbc2-0d207dce5cc4"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#DelayEvent"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:subClassOf"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#CarrierControllableDelay"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:10757bb3-2c61-47b3-8766-3cd122c50925",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:6373481c-03b1-45a7-9772-bfe2a9a0e19c"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Aircraft"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:range"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#flownBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:4fe484d0-660e-4f6d-b004-cbc8a549b822",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:66488d92-ff37-4ed7-b2ed-b082ffade733"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:ObjectProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hasDelay"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:83110191-d70c-4d77-8010-8433eb7e2d0e",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:b4c0c9aa-10d3-4446-96b2-1dacba445e6c"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#operatedBy"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:07c18687-3259-4c7f-9a4d-d3058952e41f",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:66488d92-ff37-4ed7-b2ed-b082ffade733"
+            },
+            "owl:annotatedTarget": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdfs:domain"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hasDelay"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:d4cd6b91-2f9b-4379-8f13-d882dd1ba98b",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:41bf95c7-ca6f-4f7e-9f68-baa587162413"
+            },
+            "owl:annotatedTarget": "carrierControllable",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#carrierControllable"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:f46ddd58-cdda-4d21-a6ec-35fb0b810ef9",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:f6c447c5-c7d7-44c9-9171-bf6e27f41061"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:ObjectProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#arrivesAt"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:356e2697-8c00-47cc-98db-60ae7b755ebc",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:42ff8102-c5a3-4ed9-8f80-62d3a8d89582"
+            },
+            "owl:annotatedTarget": "A record that a flight arrived 15 minutes or more late, with one cause.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#DelayEvent"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:2d164b21-203a-4995-9a25-7f470b051c8c",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:41bf95c7-ca6f-4f7e-9f68-baa587162413"
+            },
+            "owl:annotatedTarget": "True when the airline could have prevented this kind of delay.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#carrierControllable"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:aa23ad57-6032-4f6a-bf13-f78a4d8b282a",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:f6c447c5-c7d7-44c9-9171-bf6e27f41061"
+            },
+            "owl:annotatedTarget": "The airport the flight lands at. On-time performance is reported against this airport.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#arrivesAt"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:98c93451-812d-44cb-9daf-91e6bd5a9d2f",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:41bf95c7-ca6f-4f7e-9f68-baa587162413"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:DatatypeProperty"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#carrierControllable"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:4fb2fa54-a698-4bb2-8f3a-2f4ed32e67b0",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:66488d92-ff37-4ed7-b2ed-b082ffade733"
+            },
+            "owl:annotatedTarget": "Links a flight to its delay record, when it was 15 or more minutes late.",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:comment"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hasDelay"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:0dca0dc8-34ad-4dff-9e69-ab0419179b30",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:CONCEPT:2773129d-05a9-4fa9-9a32-33e0c284f328"
+            },
+            "owl:annotatedTarget": {
+                "@id": "owl:Class"
+            },
+            "owl:annotatedProperty": {
+                "@id": "rdf:type"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#Flight"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:c03281f8-4f40-48cc-8df3-de9fd3522b43",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:58bd3f03-622d-4653-9cea-70921672c88b"
+            },
+            "owl:annotatedTarget": "hasCause",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hasCause"
+            },
+            "@type": "owl:Axiom"
+        },
+        {
+            "@id": "_:97923409-82af-4145-80db-5404add372bc",
+            "dct:source": {
+                "@id": "urn:openmetadata:ontology-release:56f26fae-2493-40a4-ba33-791936bf8fd5:PROPERTY:691a9918-466e-4706-8ac0-c32717f6f5de"
+            },
+            "owl:annotatedTarget": "hoursOutOfService",
+            "owl:annotatedProperty": {
+                "@id": "rdfs:label"
+            },
+            "owl:annotatedSource": {
+                "@id": "https://example.org/airline/ops#hoursOutOfService"
+            },
+            "@type": "owl:Axiom"
+        }
+    ],
+    "@context": {
+        "dct": "http://purl.org/dc/terms/",
+        "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "owl": "http://www.w3.org/2002/07/owl#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "skos": "http://www.w3.org/2004/02/skos/core#",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+        "om": "https://open-metadata.org/ontology/"
+    }
+}
